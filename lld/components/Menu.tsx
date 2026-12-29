@@ -8,7 +8,7 @@ export default function Menu() {
   return (
     <nav className="menu">
       <a href="#top" className="brand" onClick={() => setOpen(false)}>
-        <img src="/img/triskele.png" width={180} height={156} alt="Accueil" />
+        <img src="/img/triskele.png" width={1024} height={1024} alt="Accueil" />
       </a>
       <button aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Fermer" : "Menu"}</button>
       <ul className={open ? "open" : ""}>

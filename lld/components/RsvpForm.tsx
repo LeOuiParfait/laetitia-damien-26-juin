@@ -1,14 +1,14 @@
 "use client";
 import { FormEvent, useState } from "react";
 
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+const ENDPOINT = "/api/rsvp";
 
 export default function RsvpForm() {
   const [msg, setMsg] = useState("");
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!ENDPOINT) return setMsg("Aperçu : la réponse n’est pas encore envoyée (formulaire à connecter).");
+    if (!ENDPOINT) return setMsg("Le formulaire n’est pas disponible pour le moment.");
     try {
       const r = await fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error();
