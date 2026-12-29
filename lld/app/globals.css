@@ -19,7 +19,7 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2
 footer{position:relative;text-align:center;color:#fff;background:#000}footer img{height:80vh;opacity:.45}footer p,footer span{position:absolute;left:0;right:0;top:32%;font:clamp(50px,9vw,110px)/1 var(--s)}footer span{top:58%;font:28px var(--h)}
 .tc{--bg:#0d0b0b;--ink:#e9e6e1;--red:#c21a2b;--alt:#6e0d16;--h:'Grenze Gotisch',serif}
 .tc .hero{grid-template-columns:1fr;justify-items:center;padding:40px 16px}.tc .main{width:min(520px,90%);height:72vh;border:1px solid #b9b9bd;outline:1px solid #b9b9bd;outline-offset:8px}.tc .names{margin-top:0;position:relative;text-shadow:0 2px 18px #000}.tc .names h1{margin-top:-110px}
-@media(max-width:760px){.tc .names h1{margin-top:20px}}.tc h1{font-size:clamp(64px,13vw,170px)}
+@media(max-width:760px){.tc .names h1{margin-top:20px}.tc .names h1 i{display:block}}.tc h1{font-size:clamp(64px,13vw,170px)}
 .tc .prog,.tc .rsvp{background:#ece9e4;color:#171313}.tc .grid{grid-template-columns:repeat(2,1fr)}
 /* Photos entières, centrées, jamais agrandies au-delà de leur taille réelle */
 img{height:auto;object-fit:contain;margin-inline:auto}
@@ -31,7 +31,7 @@ footer img{width:auto;height:auto;max-width:min(720px,100%);max-height:90vh}
 /* Rouge actif par défaut */
 .btn,.btn:link,.btn:visited{background:#c21a2b;border-color:#c21a2b;color:#fff}.btn:hover{background:#8f101d;border-color:#8f101d}
 .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:760px){.recit,.memo article,.trio{grid-template-columns:1fr}.memo article:nth-of-type(even) .ph{order:0}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.recit,.memo article,.trio{grid-template-columns:1fr}.memo article:nth-of-type(even) .ph{order:0}.grid{grid-template-columns:repeat(2,1fr)}section{padding-block:22px}.cd{padding-block:28px}.memo article{margin-bottom:36px}h2{margin-bottom:24px}}
 /* Menu, triskèle et moto */
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 main.tc{overflow:clip}
