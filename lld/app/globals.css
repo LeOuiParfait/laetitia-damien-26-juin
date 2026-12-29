@@ -2,7 +2,7 @@
 *{box-sizing:border-box;margin:0;padding:0}body{background:#fbf9f4}
 main{--bg:#fbf9f4;--ink:#171313;--red:#9b111e;--alt:#201d1d;--on:#f5f1ea;--h:'Cormorant Garamond',serif;--s:'Pinyon Script',cursive;background:var(--bg);color:var(--ink);font:19px/1.65 'Cormorant Garamond',serif;overflow:hidden}
 img{max-width:100%;display:block;width:100%;object-fit:cover}
-section{padding:clamp(56px,9vw,120px) max(24px,calc(50% - 520px));text-align:center}
+section{padding:clamp(30px,5vw,60px) max(24px,calc(50% - 520px));text-align:center}
 h1,h2{font-family:var(--h);font-weight:400;line-height:1.05}h2{font-size:clamp(38px,6vw,68px);margin-bottom:36px}h3{font-size:25px;line-height:1.2;margin-bottom:8px}
 p{margin-bottom:14px}.mot p,.recit p{max-width:62ch;margin-inline:auto}blockquote{font:clamp(30px,4vw,46px)/1.25 var(--s);color:var(--red);max-width:24ch;margin:0 auto 32px}
 .btn{display:inline-block;margin:8px;padding:11px 24px;border:1px solid currentColor;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer}.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
@@ -15,11 +15,11 @@ summary{cursor:pointer}ol{list-style:none;max-width:620px;margin:0 auto 24px;tex
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;text-align:left}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:left;margin-top:24px}input,select,textarea{display:block;width:100%;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;padding:6px 0}option{color:#171313}form .btn,output{grid-column:1/-1;justify-self:center}
 .faq details{max-width:680px;margin:auto;text-align:left;border-bottom:1px solid #8885;padding:16px 0;font-size:22px}
-.grid{columns:3;column-gap:12px;margin-bottom:24px}.grid img{margin-bottom:12px}
-footer{position:relative;text-align:center;color:#fff;background:#000}footer img{height:80vh;opacity:.45}footer p,footer span,footer .btn{position:absolute;left:0;right:0;top:32%;font:clamp(50px,9vw,110px)/1 var(--s)}footer span{top:58%;font:28px var(--h)}footer .btn{top:auto;bottom:24px;margin:auto;width:max-content;font:18px var(--h)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.grid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+footer{position:relative;text-align:center;color:#fff;background:#000}footer img{height:80vh;opacity:.45}footer p,footer span{position:absolute;left:0;right:0;top:32%;font:clamp(50px,9vw,110px)/1 var(--s)}footer span{top:58%;font:28px var(--h)}
 .tc{--bg:#0d0b0b;--ink:#e9e6e1;--red:#c21a2b;--alt:#6e0d16;--h:'Grenze Gotisch',serif}
 .tc .hero{grid-template-columns:1fr;justify-items:center;padding:40px 16px}.tc .main{width:min(520px,90%);height:72vh;border:1px solid #b9b9bd;outline:1px solid #b9b9bd;outline-offset:8px}.tc .names{margin-top:-110px;position:relative;text-shadow:0 2px 18px #000}.tc h1{font-size:clamp(64px,13vw,170px)}
-.tc .prog,.tc .rsvp{background:#ece9e4;color:#171313}.tc .grid{columns:2}
+.tc .prog,.tc .rsvp{background:#ece9e4;color:#171313}.tc .grid{grid-template-columns:repeat(2,1fr)}
 /* Photos entières, centrées, jamais agrandies au-delà de leur taille réelle */
 img{height:auto;object-fit:contain;margin-inline:auto}
 .tc .main{width:auto;height:auto;max-width:min(560px,90%);max-height:82vh}
@@ -30,7 +30,7 @@ footer img{width:auto;height:auto;max-width:min(720px,100%);max-height:90vh}
 /* Rouge actif par défaut */
 .btn,.btn:link,.btn:visited{background:#c21a2b;border-color:#c21a2b;color:#fff}.btn:hover{background:#8f101d;border-color:#8f101d}
 .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:760px){.recit,.memo article,.trio{grid-template-columns:1fr}.memo article:nth-of-type(even) .ph{order:0}.grid{columns:2}}
+@media(max-width:760px){.recit,.memo article,.trio{grid-template-columns:1fr}.memo article:nth-of-type(even) .ph{order:0}.grid{grid-template-columns:repeat(2,1fr)}}
 /* Menu, triskèle et moto */
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 main.tc{overflow:clip}
