@@ -22,11 +22,8 @@ export default function Invitation() {
 
     function resize() {
       const w = scene.clientWidth, h = scene.clientHeight;
-      const size = Math.max(w, h * 1.10);
-      const s = size / 1254;
-      const x = (w - size) / 2;
-      const target = h * (w / h > 1.1 ? 0.60 : 0.48);
-      const y = clamp(target - 693 * s, h - size, 0);
+      const s = Math.max(w, h) / 1254;
+      const x = (w - 1254 * s) / 2, y = (h - 1254 * s) / 2;
       Object.assign(model, { w, h, s, x, y });
       for (const layer of stages) layer.style.transform = `translate(${x}px,${y}px) scale(${s})`;
       seal.style.left = x + 543 * s + "px";
@@ -80,7 +77,7 @@ export default function Invitation() {
         <div className="envbox">
           <div className="scene" ref={sceneRef} aria-label="Enveloppe d’invitation">
             <div className="lining" />
-            <div className="stage" id="pocket"><div className="pocket-fabric" /><div className="photo pocket-original" /></div>
+            <div className="stage" id="pocket"><div className="pocket-fabric" /><div className="photo pocket-original" /><div className="insert"><b>Laetitia &amp; Damien</b><span>26 . 06 . 2027</span></div></div>
             <div className="stage" id="flapstage"><div id="flap"><div className="face front" /><div className="face back" /></div></div>
             <div className="stage" id="closedstage"><div className="photo" /></div>
             <button id="seal" type="button" aria-label="Ouvrir l’enveloppe" />

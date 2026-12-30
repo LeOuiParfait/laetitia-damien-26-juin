@@ -52,23 +52,27 @@ footer .sym.fin{position:absolute;left:0;right:0;top:8%;width:72px;height:auto;o
 .musique{position:fixed;right:20px;bottom:20px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid #c21a2b;background:#0d0b0b;color:#ece9e4;font-size:20px;line-height:1;cursor:pointer}
 .musique.off{opacity:.45}
 /* Enveloppe d'accueil */
-.invite{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;padding-block:16px;background:#0d0b0b;text-align:center;transition:opacity .6s,visibility .6s}
+.invite{position:fixed;inset:0;z-index:100;display:flex;overflow:auto;padding-block:16px;background:#0d0b0b;text-align:center;transition:opacity .6s,visibility .6s}
+.env-wrap{margin:auto}
 .invite.open{opacity:0;visibility:hidden;pointer-events:none}
 .hello{font:clamp(32px,7vw,54px)/1.15 var(--h);color:#ece9e4;margin-bottom:22px;letter-spacing:2px}
-.envbox{position:relative;width:min(430px,84vw);aspect-ratio:1;margin-inline:auto;border-radius:6px;box-shadow:0 26px 70px #000c;overflow:hidden}
+.envbox{position:relative;width:min(620px,94vw);height:min(430px,64vw);margin-inline:auto;border-radius:6px;box-shadow:0 26px 70px #000c;overflow:hidden;background:#ece9e4}
 .cta{display:inline-block;margin-top:26px;padding:13px 40px;background:var(--red);color:#fff;border:1px solid #e2505f;border-radius:3px;font:400 20px/1 var(--h);letter-spacing:3px;text-transform:uppercase;animation:pulse 2s infinite;box-shadow:0 6px 24px #c21a2b66;cursor:pointer}
 @keyframes pulse{50%{opacity:.55}}
 .scene{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#ece9e4}
 .scene .lining{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 66%,#c9bfb1 0%,#ded7ce 45%,#ece9e4 80%);box-shadow:inset 0 1px 45px #95826d24}
 .scene .stage{position:absolute;width:1254px;height:1254px;left:0;top:0;transform-origin:0 0;pointer-events:none}
-.scene .photo{position:absolute;inset:0;background-image:url('/img/env-closed.webp');background-size:cover}
+.scene .photo{position:absolute;inset:0;background-image:url('/img/env-closed.webp');background-size:100% 100%;background-repeat:no-repeat}
 .scene #pocket{z-index:3;filter:drop-shadow(0 -10px 12px rgba(100,78,59,.14))}
-.scene .pocket-fabric{position:absolute;inset:0;background-image:url('/img/env-pocket-fabric.webp');background-size:cover}
+.scene .pocket-fabric{position:absolute;inset:0;background-image:url('/img/env-pocket-fabric.webp');background-size:100% 100%;clip-path:polygon(0 26.4%,9% 33.6%,25% 44.6%,40% 51%,50% 54.5%,60% 51%,75% 44.6%,91% 33.6%,100% 26.4%,100% 100%,0 100%)}
 .scene .pocket-original{background-image:url('/img/env-pocket-orig.webp')}
+.scene .insert{position:absolute;left:10%;right:10%;top:8%;text-align:center;pointer-events:none}
+.scene .insert b{display:block;font:400 78px/1 var(--h);color:#3a2f28;letter-spacing:4px}
+.scene .insert span{display:block;margin-top:18px;font:400 30px var(--h);letter-spacing:8px;color:#9b111e}
 .scene #flapstage{z-index:4;perspective:2200px;perspective-origin:50% 4%}
 .scene #flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d}
 .scene .face{position:absolute;inset:0;backface-visibility:hidden;clip-path:path("M 0 0 L 0 328 Q 13 342 22 367 Q 47 405 93 400 Q 111 449 154 459 Q 176 472 193 464 Q 213 517 257 527 Q 276 533 293 526 Q 309 575 350 589 Q 375 602 391 592 Q 404 627 438 638 Q 457 645 475 638 Q 490 674 518 680 Q 533 686 544 685 Q 542 718 549 743 Q 553 761 570 771 Q 585 795 607 801 Q 631 808 651 799 Q 675 793 684 773 Q 698 757 701 736 Q 710 709 706 685 Q 750 688 774 657 Q 779 647 782 638 Q 808 644 829 633 Q 853 620 863 592 Q 889 599 909 585 Q 946 566 960 526 Q 988 534 1011 516 Q 1048 494 1060 463 Q 1100 473 1128 446 Q 1152 424 1160 398 Q 1204 405 1230 368 Q 1242 346 1254 325 L 1254 0 Z")}
-.scene .front{background-image:url('/img/env-flap-front.webp');background-size:cover}
+.scene .front{background-image:url('/img/env-flap-front.webp');background-size:100% 100%}
 .scene .back{background:linear-gradient(180deg,#eee9e1,#e0d8cb);transform:rotateX(180deg);box-shadow:inset 0 -12px 30px #9a806f2e}
 .scene #closedstage{z-index:5}
 .scene #seal{position:absolute;z-index:6;left:0;top:0;width:165px;height:221px;border:0;background:transparent;cursor:pointer;border-radius:49%;padding:0;touch-action:manipulation}
