@@ -4,7 +4,6 @@ import Countdown from "../components/Countdown";
 import Bienvenue from "../components/Bienvenue";
 import JourJ from "../components/JourJ";
 import FilRouge from "../components/FilRouge";
-import Souvenirs from "../components/Souvenirs";
 import Domaine from "../components/Domaine";
 import Acces from "../components/Acces";
 import Reponse from "../components/Reponse";
@@ -22,7 +21,6 @@ export default function Page() {
       <Bienvenue />
       <JourJ />
       <FilRouge />
-      <Souvenirs />
       <Domaine />
       <Acces />
       <Reponse />
