@@ -12,6 +12,7 @@ export default function Invitation() {
     const flap = scene.querySelector<HTMLElement>("#flap")!;
     const seal = scene.querySelector<HTMLButtonElement>("#seal")!;
     const closed = scene.querySelector<HTMLElement>("#closedstage")!;
+    const card = scene.querySelector<HTMLElement>(".card")!;
     const stages = Array.from(scene.querySelectorAll<HTMLElement>(".stage"));
 
     const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -38,9 +39,12 @@ export default function Invitation() {
       model.t = t;
       const folding = seg(t, 0.65, 2.25);
       const fade = seg(t, 0.65, 0.82);
+      const emergence = seg(t, 1.75, 3.55);
       closed.style.opacity = String(1 - fade);
       flap.style.transform = `rotateX(${folding * 176}deg)`;
       flap.style.opacity = String(1 - seg(t, 2.0, 2.3));
+      card.style.top = model.h * (0.78 - 0.92 * emergence) + "px";
+      card.style.opacity = String(seg(t, 1.4, 1.9));
       seal.disabled = t > 0.35;
     }
 
@@ -48,12 +52,12 @@ export default function Invitation() {
       if (isOpen) return;
       isOpen = true;
       cancelAnimationFrame(raf);
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { render(2.4); setOpen(true); return; }
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { render(5.2); setOpen(true); return; }
       const start = performance.now();
       const tick = (now: number) => {
         const t = 0.55 + (now - start) / 1000;
-        render(Math.min(t, 2.4));
-        if (t < 2.4) raf = requestAnimationFrame(tick);
+        render(Math.min(t, 5.2));
+        if (t < 5.2) raf = requestAnimationFrame(tick);
         else setOpen(true);
       };
       raf = requestAnimationFrame(tick);
@@ -74,11 +78,12 @@ export default function Invitation() {
   return (
     <div className={`invite${open ? " open" : ""}`} aria-hidden={open}>
       <div className="env-wrap">
-        <p className="hello">Vous êtes invité·e·s<br />à notre mariage</p>
+        <p className="hello">On se marie&nbsp;!</p>
         <div className="envbox">
           <div className="scene" ref={sceneRef} aria-label="Enveloppe d’invitation">
             <div className="lining" />
-            <div className="stage" id="pocket"><div className="pocket-fabric" /><div className="photo pocket-original" /><div className="insert"><b>Laetitia &amp; Damien</b><span>26 . 06 . 2027</span></div></div>
+            <div className="card" aria-hidden="true"><div className="card-in"><b>Vous êtes invité·e·s<br />à notre mariage</b><span>26 . 06 . 2027</span></div></div>
+            <div className="stage" id="pocket"><div className="pocket-fabric" /><div className="photo pocket-original" /></div>
             <div className="stage" id="flapstage"><div id="flap"><div className="face front" /><div className="face back" /></div></div>
             <div className="stage" id="closedstage"><div className="photo" /></div>
             <button id="seal" type="button" aria-label="Ouvrir l’enveloppe" />
