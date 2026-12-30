@@ -8,6 +8,7 @@ export default function Invitation() {
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene) return;
+    const el: HTMLDivElement = scene;
     const flap = scene.querySelector<HTMLElement>("#flap")!;
     const seal = scene.querySelector<HTMLButtonElement>("#seal")!;
     const closed = scene.querySelector<HTMLElement>("#closedstage")!;
@@ -21,7 +22,7 @@ export default function Invitation() {
     const model = { w: 0, h: 0, s: 1, x: 0, y: 0, t: 0 };
 
     function resize() {
-      const w = scene.clientWidth, h = scene.clientHeight;
+      const w = el.clientWidth, h = el.clientHeight;
       const s = Math.max(w, h) / 1254;
       const x = (w - 1254 * s) / 2, y = (h - 1254 * s) / 2;
       Object.assign(model, { w, h, s, x, y });
