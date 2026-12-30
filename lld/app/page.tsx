@@ -12,6 +12,7 @@ import Reponse from "../components/Reponse";
 import Questions from "../components/Questions";
 import Footer from "../components/Footer";
 import Musique from "../components/Musique";
+import Invitation from "../components/Invitation";
 
 export default function Page() {
   return (
@@ -30,6 +31,7 @@ export default function Page() {
       <Questions />
       <Footer />
       <Musique />
+      <Invitation />
     </main>
   );
 }
