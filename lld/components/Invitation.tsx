@@ -1,17 +1,92 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Invitation() {
+  const sceneRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    const flap = scene.querySelector<HTMLElement>("#flap")!;
+    const seal = scene.querySelector<HTMLButtonElement>("#seal")!;
+    const closed = scene.querySelector<HTMLElement>("#closedstage")!;
+    const stages = Array.from(scene.querySelectorAll<HTMLElement>(".stage"));
+
+    const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+    const smooth = (x: number) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+    const seg = (t: number, a: number, b: number) => smooth((t - a) / (b - a));
+
+    let isOpen = false, raf = 0;
+    const model = { w: 0, h: 0, s: 1, x: 0, y: 0, t: 0 };
+
+    function resize() {
+      const w = scene.clientWidth, h = scene.clientHeight;
+      const size = Math.max(w, h * 1.10);
+      const s = size / 1254;
+      const x = (w - size) / 2;
+      const target = h * (w / h > 1.1 ? 0.60 : 0.48);
+      const y = clamp(target - 693 * s, h - size, 0);
+      Object.assign(model, { w, h, s, x, y });
+      for (const layer of stages) layer.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+      seal.style.left = x + 543 * s + "px";
+      seal.style.top = y + 583 * s + "px";
+      seal.style.width = 165 * s + "px";
+      seal.style.height = 222 * s + "px";
+      render(model.t);
+    }
+
+    function render(t: number) {
+      model.t = t;
+      const folding = seg(t, 0.65, 2.25);
+      const fade = seg(t, 0.65, 0.82);
+      closed.style.opacity = String(1 - fade);
+      flap.style.transform = `rotateX(${folding * 176}deg)`;
+      flap.style.opacity = String(1 - seg(t, 2.0, 2.3));
+      seal.disabled = t > 0.35;
+    }
+
+    function openEnv() {
+      if (isOpen) return;
+      isOpen = true;
+      cancelAnimationFrame(raf);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { render(2.4); setOpen(true); return; }
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = 0.55 + (now - start) / 1000;
+        render(Math.min(t, 2.4));
+        if (t < 2.4) raf = requestAnimationFrame(tick);
+        else setOpen(true);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+
+    (window as unknown as { openEnvelope?: () => void }).openEnvelope = openEnv;
+    seal.addEventListener("click", openEnv);
+    addEventListener("resize", resize);
+    resize();
+    return () => {
+      cancelAnimationFrame(raf);
+      seal.removeEventListener("click", openEnv);
+      removeEventListener("resize", resize);
+      delete (window as unknown as { openEnvelope?: () => void }).openEnvelope;
+    };
+  }, []);
+
   return (
-    <div className={`invite${open ? " open" : ""}`} aria-hidden={open} onClick={() => setOpen(true)}>
+    <div className={`invite${open ? " open" : ""}`} aria-hidden={open}>
       <div className="env-wrap">
         <p className="hello">Vous êtes invité·e·s<br />à notre mariage</p>
-        <div className="env">
-          <span className="flap" />
-          <span className="seal"><img src="/img/triskele.png" width={1024} height={1024} alt="" /></span>
+        <div className="envbox">
+          <div className="scene" ref={sceneRef} aria-label="Enveloppe d’invitation">
+            <div className="lining" />
+            <div className="stage" id="pocket"><div className="pocket-fabric" /><div className="photo pocket-original" /></div>
+            <div className="stage" id="flapstage"><div id="flap"><div className="face front" /><div className="face back" /></div></div>
+            <div className="stage" id="closedstage"><div className="photo" /></div>
+            <button id="seal" type="button" aria-label="Ouvrir l’enveloppe" />
+          </div>
         </div>
-        <p className="cta">Cliquez ici</p>
+        <button className="cta" onClick={() => (window as unknown as { openEnvelope?: () => void }).openEnvelope?.()}>Cliquez ici</button>
       </div>
     </div>
   );
