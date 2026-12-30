@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-const LINKS = [["story", "Notre histoire"], ["prog", "Le jour J"], ["lieu", "Le lieu"], ["info", "Infos pratiques"], ["gal", "Galerie"], ["rsvp", "Répondre"]];
+const LINKS = [["story", "Notre histoire"], ["prog", "Le jour J"], ["lieu", "Le lieu"], ["info", "Infos pratiques"], ["rsvp", "Répondre"]];
 
 export default function Menu() {
   const [open, setOpen] = useState(false);

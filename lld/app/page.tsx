@@ -5,7 +5,6 @@ import Bienvenue from "../components/Bienvenue";
 import JourJ from "../components/JourJ";
 import FilRouge from "../components/FilRouge";
 import Souvenirs from "../components/Souvenirs";
-import Galerie from "../components/Galerie";
 import Domaine from "../components/Domaine";
 import Acces from "../components/Acces";
 import Reponse from "../components/Reponse";
@@ -24,7 +23,6 @@ export default function Page() {
       <JourJ />
       <FilRouge />
       <Souvenirs />
-      <Galerie />
       <Domaine />
       <Acces />
       <Reponse />
